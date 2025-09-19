@@ -1,0 +1,33 @@
+groups:
+  - name: example
+    rules:
+      - alert: HighErrorRate
+        expr: sum(rate(app_requests_total{http_status="500"}[5m])) > 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: High error rate detected
+          description: "Instance (app:8000) has a high error rate"
+  
+  - name: latency_alert
+    rules:
+      - alert: HighRequestLatency
+        expr: sum(rate(app_request_latency_seconds_sum[1m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: High request latency detected
+          description: "Instance (app:8000) is experiencing high request latency"
+
+  - name: app_service_alerts
+    rules:
+      - alert: AppServiceDown
+        expr: up{job="python-app"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "App Docker servisi çalışmıyor!"
+          description: "python-app (app:8000) servisi en az 30 saniyedir yanıt vermiyor."

@@ -32,8 +32,8 @@ Yük üretmek için (isteğe bağlı):
 
 ```bash
 # Çeşitli istekler atarak metriklerin hareketlenmesini sağlayın
-for i in {1..50}; do curl -s http://localhost:8000/ >/dev/null; sleep 0.1; done
-for i in {1..50}; do curl -s http://localhost:8000/work >/dev/null; sleep 0.1; done
+for i in {1..50}; do curl -s http://localhost:8000/ ; sleep 0.1; done
+for i in {1..50}; do curl -s http://localhost:8000/work ; done
 ```
 
 Durdurma:

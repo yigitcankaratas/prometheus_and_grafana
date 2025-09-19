@@ -1,0 +1,15 @@
+global:
+  resolve_timeout: 30s
+
+route:
+  receiver: 'mail'
+
+receivers:
+  - name: 'mail'
+    email_configs:
+      - to: 'yigitcankaratas@gmail.com'
+        from: 'merithrms@gmail.com'
+        smarthost: 'smtp.gmail.com:587'
+        auth_username: 'merithrms@gmail.com'
+        auth_password: 'okbe ymrj ieis jsdu'
+        require_tls: true
