@@ -1,0 +1,33 @@
+{
+  "uid": "loki-error-alerts",
+  "title": "Loki Error Log Alerts",
+  "tags": ["loki", "error", "alerts"],
+  "timezone": "browser",
+  "schemaVersion": 36,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "type": "logs",
+      "title": "Error Logları",
+      "datasource": "Loki",
+      "targets": [
+        {
+          "expr": "{container=\"app\"} |= \"error\"",
+          "refId": "A"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "dedupStrategy": "none"
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    }
+  ]
+}

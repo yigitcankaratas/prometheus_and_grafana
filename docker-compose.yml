@@ -35,6 +35,12 @@ services:
       - GF_AUTH_ANONYMOUS_ENABLED=false
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SMTP_ENABLED=true
+      - GF_SMTP_HOST=smtp.gmail.com:587
+      - GF_SMTP_USER=merithrms@gmail.com
+      - GF_SMTP_PASSWORD=okbe ymrj ieis jsdu
+      - GF_SMTP_FROM_ADDRESS=yigitcankaratas@gmail.com
+      - GF_SMTP_SKIP_VERIFY=true
     volumes:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
     ports:
@@ -57,3 +63,28 @@ services:
       [monitoring]
     depends_on:
       - prometheus
+
+  loki:
+    image: grafana/loki:3.0.0
+    networks: [monitoring]
+    ports:
+      - "3100:3100"
+    volumes:
+      - ./loki.yml:/etc/loki/local-config.yaml
+      - ./loki-data:/loki
+    command: 
+      - '--config.file=/etc/loki/local-config.yaml'
+    environment:
+      - HOSTNAME=loki
+
+  promtail:
+    image: grafana/promtail:latest
+    volumes:
+      - ./promtail.yml:/etc/promtail/promtail.yaml
+      - /var/log:/var/log
+    command: 
+      - '--config.file=/etc/promtail/promtail.yaml'
+    networks:
+      - monitoring
+    depends_on:
+      - loki
